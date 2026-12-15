@@ -1,0 +1,12 @@
+project:
+    id: 7bd25bc1-c7b3-48e2-a8b2-48bba631f7f8
+session:
+    idle_timeout_seconds: 1800
+build:
+    framework: android
+    profiles:
+        development:
+            android:
+                build_commands:
+                    - sh ./gradlew assembleDebug
+                output_path: app/build/outputs/apk/debug/app-debug.apk

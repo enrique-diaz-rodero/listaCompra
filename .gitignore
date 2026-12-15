@@ -12,4 +12,8 @@
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+*.apk
+app/release/
+.idea/deploymentTargetSelector.xml
+*.keystore
+*.jks

@@ -1,0 +1,39 @@
+name: Build and Upload to Revyl
+
+on:
+  push:
+    branches: [ master ]   # Se activa cuando haces push a tu rama Enrique
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build Android APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Install Revyl CLI
+        run: curl -fsSL https://revyl.com/install.sh | sh
+
+      - name: Upload APK to Revyl
+        run: |
+          export PATH="$HOME/.revyl/bin:$PATH"
+          revyl build upload \
+            --file app/build/outputs/apk/debug/*.apk \
+            --app "${{ secrets.REVYL_ANDROID_APP_ID }}" \
+            --platform android \
+            --version "${{ github.sha }}" \
+            --yes
+        env:
+          REVYL_API_KEY: ${{ secrets.REVYL_API_KEY }}
