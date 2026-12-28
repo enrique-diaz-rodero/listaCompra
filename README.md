@@ -7,6 +7,14 @@
 
 Una aplicación Android nativa y moderna para gestionar la lista de la compra de forma colaborativa. Diseñada para ser utilizada por múltiples usuarios en tiempo real, con integración de APIs externas para la búsqueda de productos, imágenes y precios.
 
+## 📲 Descarga e instalación
+
+[⬇️ Descargar última APK](https://github.com/enrique-diaz-rodero/listaCompra/releases/latest)
+
+1. Descarga el archivo `.apk` de la última release.
+2. Activa “Instalar apps desconocidas” en tu móvil.
+3. Abre la APK y pulsa Instalar.
+
 ## ✨ Características Principales
 
 *   **Autenticación Segura:** Inicio de sesión con cuenta de Google o de forma anónima mediante Firebase Auth.
