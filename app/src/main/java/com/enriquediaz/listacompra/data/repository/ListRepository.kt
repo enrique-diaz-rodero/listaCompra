@@ -199,7 +199,7 @@ class ListRepository @Inject constructor(
                             name = doc.getString("name") ?: "",
                             categoryId = doc.getString("categoryId") ?: "",
                             isCompleted = doc.getBoolean("isCompleted") ?: false,
-                            tags = (doc.get("tags") as? List<String>) ?: emptyList(),
+                            tags = (doc.get("tags") as? List<*>)?.filterIsInstance<String>() ?: emptyList(),
                             ean = doc.getString("ean"),
                             price = doc.getDouble("price"),
                             imageUrl = doc.getString("imageUrl")

@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Delete
@@ -89,7 +90,7 @@ fun ListDetailScreen(
                     }
                     // Tu botón original de Nueva Categoría
                     IconButton(onClick = { showCategoryDialog = true }) {
-                        Icon(Icons.Default.PlaylistAdd, contentDescription = "Nueva Categoría Manual")
+                        Icon(Icons.AutoMirrored.Filled.PlaylistAdd, contentDescription = "Nueva Categoría Manual")
                     }
                     // Tu botón original de Compartir
                     IconButton(onClick = { showShareDialog = true }) {
