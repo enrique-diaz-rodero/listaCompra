@@ -5,13 +5,22 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.enriquediaz.listacompra.data.repository.UserPreferences
+import com.enriquediaz.listacompra.data.repository.UserPreferencesRepository
 import com.enriquediaz.listacompra.ui.navigation.AppNavigation
 import com.enriquediaz.listacompra.ui.theme.ListaCompraTheme
 import com.google.firebase.auth.FirebaseAuth
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject
+    lateinit var userPreferencesRepository: UserPreferencesRepository
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -39,7 +48,8 @@ class MainActivity : ComponentActivity() {
         // =========================================================
 
         setContent {
-            ListaCompraTheme {
+            val userPrefs by userPreferencesRepository.userPreferencesFlow.collectAsState(initial = UserPreferences())
+            ListaCompraTheme(themeMode = userPrefs.themeMode) {
                 AppNavigation()
             }
         }

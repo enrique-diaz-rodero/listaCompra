@@ -1,53 +1,82 @@
 package com.enriquediaz.listacompra.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+// Esquema Cozy Claro (Sylveon & Gardevoir inspired)
+private val CozyLightColorScheme = lightColorScheme(
+    primary = SylveonPinkPrimary,
+    onPrimary = Color.White,
+    primaryContainer = SylveonPinkContainer,
+    onPrimaryContainer = SylveonOnPinkContainer,
+    secondary = GardevoirMintSecondary,
+    onSecondary = Color.White,
+    secondaryContainer = GardevoirMintContainer,
+    onSecondaryContainer = GardevoirOnMintContainer,
+    tertiary = SylveonRibbonBlue,
+    tertiaryContainer = SylveonRibbonBlueContainer,
+    background = CozyBackground,
+    surface = CozySurface,
+    surfaceVariant = CozySurfaceVariant,
+    onSurface = CozyOnSurface,
+    onSurfaceVariant = CozyOnSurface,
+    outline = CozyOutline
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+// Esquema Cozy Oscuro
+private val CozyDarkColorScheme = darkColorScheme(
+    primary = CozyDarkPrimary,
+    onPrimary = Color.Black,
+    primaryContainer = CozyDarkPrimaryContainer,
+    onPrimaryContainer = Color.White,
+    secondary = CozyDarkSecondary,
+    onSecondary = Color.Black,
+    secondaryContainer = CozyDarkSecondaryContainer,
+    background = CozyDarkBackground,
+    surface = CozyDarkSurface,
+    onSurface = Color(0xFFF3E5F5)
+)
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+// Esquema Normal / Moderno Claro
+private val NormalLightColorScheme = lightColorScheme(
+    primary = NormalPrimary,
     onPrimary = Color.White,
+    primaryContainer = NormalPrimaryContainer,
+    onPrimaryContainer = NormalOnPrimaryContainer,
+    secondary = NormalSecondary,
     onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    secondaryContainer = NormalSecondaryContainer,
+    onSecondaryContainer = NormalOnSecondaryContainer,
+    background = NormalBackground,
+    surface = NormalSurface,
+    surfaceVariant = NormalSurfaceVariant,
+    onSurface = NormalOnSurface,
+    outline = NormalOutline
+)
+
+// Esquema Normal / Moderno Oscuro
+private val NormalDarkColorScheme = darkColorScheme(
+    primary = Color(0xFF93C5FD),
+    primaryContainer = Color(0xFF1E40AF),
+    secondary = Color(0xFF5EEAD4),
+    background = Color(0xFF0F172A),
+    surface = Color(0xFF1E293B),
+    onSurface = Color(0xFFF8FAFC)
 )
 
 @Composable
 fun ListaCompraTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    themeMode: String = "cozy",
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colorScheme = when (themeMode) {
+        "normal" -> if (darkTheme) NormalDarkColorScheme else NormalLightColorScheme
+        else -> if (darkTheme) CozyDarkColorScheme else CozyLightColorScheme
     }
 
     MaterialTheme(

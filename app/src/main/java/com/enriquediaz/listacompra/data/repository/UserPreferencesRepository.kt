@@ -24,6 +24,7 @@ class UserPreferencesRepository @Inject constructor(
         val SUPERMARKET = stringPreferencesKey("supermarket")
         val SHOW_IMAGES = booleanPreferencesKey("show_images")
         val SHOW_PRICES = booleanPreferencesKey("show_prices")
+        val THEME_MODE = stringPreferencesKey("theme_mode")
         val HAS_COMPLETED_ONBOARDING = booleanPreferencesKey("has_completed_onboarding")
     }
 
@@ -33,22 +34,31 @@ class UserPreferencesRepository @Inject constructor(
             supermarket = preferences[PreferencesKeys.SUPERMARKET] ?: "",
             showImages = preferences[PreferencesKeys.SHOW_IMAGES] ?: true,
             showPrices = preferences[PreferencesKeys.SHOW_PRICES] ?: true,
+            themeMode = preferences[PreferencesKeys.THEME_MODE] ?: "cozy",
             hasCompletedOnboarding = preferences[PreferencesKeys.HAS_COMPLETED_ONBOARDING] ?: false
         )
     }
 
-    suspend fun savePreferences(supermarket: String, showImages: Boolean, showPrices: Boolean) {
+    suspend fun savePreferences(
+        supermarket: String,
+        showImages: Boolean,
+        showPrices: Boolean,
+        themeMode: String = "cozy"
+    ) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.SUPERMARKET] = supermarket
             preferences[PreferencesKeys.SHOW_IMAGES] = showImages
             preferences[PreferencesKeys.SHOW_PRICES] = showPrices
+            preferences[PreferencesKeys.THEME_MODE] = themeMode
             preferences[PreferencesKeys.HAS_COMPLETED_ONBOARDING] = true
         }
     }
 }
-    data class UserPreferences(
-        val supermarket: String = "",
-        val showImages: Boolean = true,
-        val showPrices: Boolean = true,
-        val hasCompletedOnboarding: Boolean = false
-    )
+
+data class UserPreferences(
+    val supermarket: String = "",
+    val showImages: Boolean = true,
+    val showPrices: Boolean = true,
+    val themeMode: String = "cozy",
+    val hasCompletedOnboarding: Boolean = false
+)
