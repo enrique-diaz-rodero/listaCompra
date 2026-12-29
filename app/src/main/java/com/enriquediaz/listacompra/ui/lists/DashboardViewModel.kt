@@ -66,10 +66,10 @@ class DashboardViewModel @Inject constructor(
         authRepository.signOut()
     }
 
-    // Guarda las respuestas del cuestionario en DataStore
-    fun savePreferences(supermarket: String, showImages: Boolean, showPrices: Boolean) {
+    // Guarda las respuestas del cuestionario y ajustes en DataStore
+    fun savePreferences(supermarket: String, showImages: Boolean, showPrices: Boolean, themeMode: String = "cozy") {
         viewModelScope.launch {
-            preferencesRepository.savePreferences(supermarket, showImages, showPrices)
+            preferencesRepository.savePreferences(supermarket, showImages, showPrices, themeMode)
         }
     }
 }

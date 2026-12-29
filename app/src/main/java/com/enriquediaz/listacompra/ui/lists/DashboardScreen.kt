@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Add
@@ -38,8 +39,8 @@ fun DashboardScreen(
     // Mostrar el cuestionario si no se ha completado
     if (prefs != null && !prefs!!.hasCompletedOnboarding) {
         OnboardingDialog(
-            onSave = { supermarket, images, prices ->
-                viewModel.savePreferences(supermarket, images, prices)
+            onSave = { supermarket, images, prices, themeMode ->
+                viewModel.savePreferences(supermarket, images, prices, themeMode)
             }
         )
     }
@@ -190,8 +191,8 @@ fun DashboardScreen(
         SettingsDialog(
             currentPrefs = prefs!!,
             onDismiss = { showSettingsDialog = false },
-            onSave = { supermarket, images, prices ->
-                viewModel.savePreferences(supermarket, images, prices)
+            onSave = { supermarket, images, prices, themeMode ->
+                viewModel.savePreferences(supermarket, images, prices, themeMode)
             }
         )
     }
@@ -204,11 +205,15 @@ fun ListItemCard(
     onClick: () -> Unit,
     onDeleteClick: () -> Unit
 ) {
-    Card(
+    ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() },
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 3.dp)
     ) {
         Row(
             modifier = Modifier
@@ -216,28 +221,45 @@ fun ListItemCard(
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Columna para los textos (el weight hace que ocupe el espacio sobrante)
+            Surface(
+                modifier = Modifier.size(44.dp),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.secondaryContainer
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(
+                        text = "🛍️",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(14.dp))
+
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = list.name,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    // Interpolación correcta para contar a los demás (sin contarte a ti)
-                    text = "Compartida con: ${(list.members.size - 1).coerceAtLeast(0)} persona(s)",
+                    text = if (list.members.size > 1) {
+                        "👥 Compartida con ${list.members.size - 1} persona(s)"
+                    } else {
+                        "👤 Lista personal"
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            // Botón de borrar
             IconButton(onClick = onDeleteClick) {
                 Icon(
                     imageVector = Icons.Default.Delete,
                     contentDescription = "Eliminar lista",
-                    tint = MaterialTheme.colorScheme.error
+                    tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f)
                 )
             }
         }
